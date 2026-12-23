@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc" font-family="ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace">
+  <title id="title">homebridge-kasa-cam data flow</title>
+  <desc id="desc">Homebridge reads camera state locally over UDP on port 9999, sends control commands through the signed TP-Link cloud passthrough API, and exposes switches and optional video to HomeKit.</desc>
+
+  <rect width="1000" height="450" rx="14" fill="#0d1117"/>
+
+  <!-- TP-Link cloud -->
+  <rect x="40" y="60" width="270" height="210" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="175" y="97" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="700">TP-Link cloud</text>
+  <text x="175" y="122" text-anchor="middle" fill="#a5b2bf" font-size="12">signed passthrough API</text>
+  <text x="175" y="156" text-anchor="middle" fill="#c9d1d9" font-size="13">login + account auth</text>
+  <text x="175" y="185" text-anchor="middle" fill="#c9d1d9" font-size="13">privacy / LED / motion writes</text>
+  <text x="175" y="225" text-anchor="middle" fill="#c9d1d9" font-size="12">required for control</text>
+
+  <!-- Homebridge plugin -->
+  <rect x="375" y="60" width="250" height="210" rx="10" fill="#0f2c1f" stroke="#238636" stroke-width="1.5"/>
+  <text x="500" y="97" text-anchor="middle" fill="#3fb950" font-size="18" font-weight="700">homebridge-kasa-cam</text>
+  <text x="500" y="134" text-anchor="middle" fill="#7ee787" font-size="13">local state polling</text>
+  <text x="500" y="163" text-anchor="middle" fill="#7ee787" font-size="13">signed cloud control</text>
+  <text x="500" y="192" text-anchor="middle" fill="#7ee787" font-size="13">optional ffmpeg video</text>
+  <text x="500" y="232" text-anchor="middle" fill="#c9d1d9" font-size="12">EC70 · KC-series</text>
+
+  <!-- HomeKit -->
+  <rect x="690" y="60" width="270" height="210" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="825" y="97" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="700">HomeKit</text>
+  <text x="825" y="126" text-anchor="middle" fill="#a5b2bf" font-size="12">accessory bridge</text>
+  <text x="825" y="158" text-anchor="middle" fill="#c9d1d9" font-size="13">Camera on/off</text>
+  <text x="825" y="183" text-anchor="middle" fill="#c9d1d9" font-size="13">Status LED · Motion</text>
+  <text x="825" y="216" text-anchor="middle" fill="#7ee787" font-size="13">Optional camera tile</text>
+
+  <!-- Camera -->
+  <rect x="360" y="325" width="280" height="95" rx="10" fill="#1c2a3a" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="500" y="359" text-anchor="middle" fill="#e6edf3" font-size="17" font-weight="700">Kasa camera</text>
+  <text x="500" y="384" text-anchor="middle" fill="#c9d1d9" font-size="12">UDP 9999 · get_sysinfo</text>
+  <text x="500" y="405" text-anchor="middle" fill="#c9d1d9" font-size="12">local reads only</text>
+
+  <!-- connectors -->
+  <defs>
+    <marker id="blue-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <polygon points="9 0, 0 3.5, 9 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="blue-end" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="green-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <polygon points="9 0, 0 3.5, 9 7" fill="#3fb950"/>
+    </marker>
+    <marker id="green-end" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#3fb950"/>
+    </marker>
+    <marker id="purple-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <polygon points="9 0, 0 3.5, 9 7" fill="#a371f7"/>
+    </marker>
+    <marker id="purple-end" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#a371f7"/>
+    </marker>
+  </defs>
+
+  <!-- Cloud control. -->
+  <line x1="375" y1="165" x2="310" y2="165" stroke="#58a6ff" stroke-width="1.8"
+        marker-start="url(#blue-start)" marker-end="url(#blue-end)"/>
+  <text x="342" y="147" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">HTTPS</text>
+
+  <!-- HomeKit bridge. -->
+  <line x1="625" y1="165" x2="690" y2="165" stroke="#3fb950" stroke-width="1.8"
+        marker-start="url(#green-start)" marker-end="url(#green-end)"/>
+  <text x="657" y="147" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">Bridge</text>
+
+  <!-- Local state reads. -->
+  <line x1="500" y1="325" x2="500" y2="270" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#blue-end)"/>
+  <text x="568" y="303" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">UDP read</text>
+</svg>
