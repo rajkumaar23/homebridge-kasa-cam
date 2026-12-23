@@ -1,6 +1,16 @@
 # homebridge-kasa-cam
 
+[![npm version](https://img.shields.io/npm/v/homebridge-kasa-cam?color=green)](https://www.npmjs.com/package/homebridge-kasa-cam)
+[![npm downloads](https://img.shields.io/npm/dm/homebridge-kasa-cam?color=blue)](https://www.npmjs.com/package/homebridge-kasa-cam)
+![Homebridge](https://img.shields.io/badge/Homebridge-compatible-007AFF)
+![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)
+[![License MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 HomeKit **on/off (privacy) control** for TP-Link **Kasa cameras** (EC70 "Spot Pan Tilt", and other models using the same protocol).
+
+<a href="docs/kasa-cam-flow.svg">
+  <img src="docs/kasa-cam-flow.svg" alt="Kasa camera integration flow: local UDP state reads, signed TP-Link cloud control, and bidirectional HomeKit bridging" width="900" />
+</a>
 
 Each camera shows up in HomeKit with up to three switches:
 - **Camera on/off** (always present) — **On** = enabled, **Off** = privacy mode (same as "Camera Off" in the app)
